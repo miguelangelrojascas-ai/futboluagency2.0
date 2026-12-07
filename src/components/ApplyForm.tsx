@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import LocaleLink from "@/components/LocaleLink";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import FormSuccess from "@/components/FormSuccess";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BUDGETS, BUDGET_UNSURE, COUNTRY_EN, countriesByLabel, START_TERMS, termLabelEs } from "@/data/leadOptions";
 import { termLabel } from "@/lib/i18n";
@@ -48,7 +49,6 @@ const ApplyForm = () => {
 
       if (response.ok) {
         setStatus("success");
-        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -62,27 +62,27 @@ const ApplyForm = () => {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-border bg-card p-8 sm:p-10">
-        <span className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="h-6 w-6" />
-        </span>
-        <h3 className="mb-3 font-display text-2xl font-bold text-foreground sm:text-3xl">
-          {tr(language, "Recibido", "Received")}
-        </h3>
-        <p className="mb-6 max-w-xl font-body text-base leading-relaxed text-muted-foreground">
-          {tr(language, "Tu perfil ya está con el equipo de admisiones. Lo revisamos uno a uno, así que no es automático: si vemos opciones reales para ti, te escribimos por WhatsApp o correo con el enlace para agendar la llamada.", "Your profile is now with the admissions team. We review these one by one, so it is not automatic: if we see real options for you, we will write on WhatsApp or by email with the link to book the call.")}
-        </p>
-        <p className="mb-8 max-w-xl font-body text-[15px] leading-relaxed text-muted-foreground">
-          {tr(language, "Mientras esperas, lo más útil que puedes hacer es leer las guías. Llegarás a la llamada sabiendo qué preguntar.", "While you wait, the most useful thing you can do is read the guides. You will come to the call knowing what to ask.")}
-        </p>
-        <LocaleLink
-          to="/recursos"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-body font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-        >
-          {tr(language, "Ver los recursos", "See the resources")}
-          <ArrowRight className="h-4 w-4" />
-        </LocaleLink>
-      </div>
+      <FormSuccess
+        title={tr(language, "¡Solicitud enviada!", "Application sent!")}
+        intro={tr(language, "Tu perfil ya está con el equipo de admisiones. No tienes que hacer nada más ahora mismo.", "Your profile is now with the admissions team. There is nothing else you need to do right now.")}
+        stepsLabel={tr(language, "Qué pasa ahora", "What happens next")}
+        steps={[
+          {
+            title: tr(language, "Revisamos tu perfil", "We review your profile"),
+            desc: tr(language, "Lo valoramos uno a uno, no es automático, y vemos qué divisiones encajan contigo.", "We review it one by one, it is not automatic, and see which divisions fit you."),
+          },
+          {
+            title: tr(language, "Te escribimos", "We get in touch"),
+            desc: tr(language, "Si vemos opciones reales para ti, te escribimos por WhatsApp o correo con el enlace para agendar la llamada.", "If we see real options for you, we write on WhatsApp or by email with the link to book the call."),
+          },
+          {
+            title: tr(language, "Prepara la llamada", "Get ready for the call"),
+            desc: tr(language, "Lee las guías: llegarás sabiendo qué preguntar.", "Read the guides: you will come to the call knowing what to ask."),
+          },
+        ]}
+        note={tr(language, "Revisa también la carpeta de spam o promociones de tu correo.", "Check your spam or promotions folder too.")}
+        cta={{ to: "/recursos", label: tr(language, "Ver las guías", "See the guides") }}
+      />
     );
   }
 

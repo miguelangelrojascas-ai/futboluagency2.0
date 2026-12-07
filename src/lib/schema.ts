@@ -217,3 +217,56 @@ export const jsonLd = (...nodes: object[]) =>
     /</g,
     "\\u003c",
   );
+
+/**
+ * The Spain programme as a service FUA provides with Prime Play, its questions
+ * and its place in the site, so search and AI engines can quote it directly.
+ */
+export function spainProgrammeSchema(locale: Locale, faq: { q: string; a: string }[]) {
+  const page = `${SITE}${href(locale, "spain")}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${page}#programme`,
+        name: tr(locale, "Temporada en el fútbol español", "A season in Spanish football"),
+        serviceType: tr(locale, "Programa de fútbol de temporada completa en clubes", "Full-season football programme at clubs"),
+        description: tr(
+          locale,
+          "Temporada completa en clubes reales de España y Portugal en alianza con Prime Play: entrenamiento diario, competición federada, residencia deportiva y seguimiento individual. De 16 a 23 años.",
+          "A full season at real clubs in Spain and Portugal in partnership with Prime Play: daily training, federated competition, a sports residence and individual follow-up. Ages 16 to 23.",
+        ),
+        url: page,
+        image: `${SITE}/videos/spain-hero-poster.jpg`,
+        provider: { "@id": `${SITE}/#organization` },
+        brand: { "@type": "Organization", name: "Prime Play", url: "https://primeplay.es" },
+        areaServed: [
+          { "@type": "Country", name: "Spain" },
+          { "@type": "Country", name: "Portugal" },
+        ],
+        audience: { "@type": "PeopleAudience", suggestedMinAge: 16, suggestedMaxAge: 23 },
+        location: [
+          { "@type": "SportsTeam", name: "CF Talavera de la Reina", sport: "Soccer" },
+          { "@type": "SportsTeam", name: "C.E. Sabadell", sport: "Soccer" },
+          { "@type": "SportsTeam", name: "Sport Extremadura", sport: "Soccer" },
+          { "@type": "SportsTeam", name: "C.F. Os Marialvas", sport: "Soccer" },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${page}#faq`,
+        inLanguage: locale,
+        mainEntity: faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      breadcrumbSchema([
+        { name: "FutbolUAgency", path: href(locale, "home") },
+        { name: tr(locale, "España", "Spain"), path: href(locale, "spain") },
+      ]),
+    ],
+  };
+}

@@ -25,12 +25,12 @@ export const PAGE_META: Record<RouteKey, Record<"es" | "en", Copy> & Partial<Rec
      shows them whole. Each language is written out, not looked up. */
   home: {
     es: {
-      title: "Becas de fútbol en EE.UU. | FutbolUAgency",
+      title: "Becas deportivas de fútbol en EE.UU. | FutbolUAgency",
       description:
-        "Agencia de becas de fútbol universitario en EE.UU. Más de 350 jugadores en NCAA, NAIA y NJCAA y más de $10M en becas. Evaluación gratuita y sin compromiso.",
+        "Agencia de becas deportivas de fútbol universitario en EE.UU. Más de 350 jugadores en NCAA, NAIA y NJCAA y más de $10M en becas. Evaluación gratuita.",
     },
     en: {
-      title: "Soccer Scholarships in the USA | FutbolUAgency",
+      title: "College Soccer Scholarships in the USA | FutbolUAgency",
       description:
         "College soccer scholarship agency for the USA. 350+ players placed in the NCAA, NAIA and NJCAA and over $10M in scholarships. Free, no-obligation evaluation.",
     },
@@ -47,34 +47,34 @@ export const PAGE_META: Record<RouteKey, Record<"es" | "en", Copy> & Partial<Rec
   },
   spain: {
     es: {
-      title: "Temporada en el fútbol español | FutbolUAgency",
+      title: "Jugar al fútbol en España una temporada | FutbolUAgency",
       description:
         "Entrena y compite una temporada completa en clubes de España y Portugal como el CF Talavera o el CE Sabadell, en alianza con Prime Play. De 16 a 23 años.",
     },
     en: {
-      title: "A Season in Spanish Football | FutbolUAgency",
+      title: "Play Soccer in Spain for a Full Season | FutbolUAgency",
       description:
         "Train and compete for a full season at clubs in Spain and Portugal such as CF Talavera and CE Sabadell, in partnership with Prime Play. Ages 16 to 23.",
     },
     it: {
-      title: "Una stagione nel calcio spagnolo | FutbolUAgency",
+      title: "Giocare a calcio in Spagna una stagione | FutbolUAgency",
       description:
         "Allenati e gioca un'intera stagione in club di Spagna e Portogallo come il CF Talavera e il CE Sabadell, in collaborazione con Prime Play. Dai 16 ai 23 anni.",
     },
     de: {
-      title: "Eine Saison im spanischen Fußball | FutbolUAgency",
+      title: "Fußball in Spanien: eine ganze Saison | FutbolUAgency",
       description:
         "Trainiere und spiele eine ganze Saison bei Vereinen in Spanien und Portugal wie CF Talavera und CE Sabadell, in Partnerschaft mit Prime Play. 16 bis 23 Jahre.",
     },
   },
   usa: {
     es: {
-      title: "Becas NCAA, NAIA y JUCO en EE.UU. | FutbolUAgency",
+      title: "Fútbol universitario y becas NCAA en EE.UU. | FutbolUAgency",
       description:
         "Descubre cómo conseguir una beca de fútbol en universidades americanas NCAA, NAIA y JUCO. Proceso, requisitos y casos de éxito reales.",
     },
     en: {
-      title: "NCAA, NAIA & JUCO Soccer Scholarships | FutbolUAgency",
+      title: "College Soccer in the USA: NCAA, NAIA & JUCO | FutbolUAgency",
       description:
         "Find out how to earn a soccer scholarship at NCAA, NAIA and JUCO universities in the U.S. Process, requirements and real placements.",
     },

@@ -2,16 +2,20 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Play, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Play, Plus, X } from "lucide-react";
+import { SPAIN_FAQ, type SpainFaq } from "@/data/spainFaq";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pick, tr } from "@/lib/i18n";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import talaveraCrest from "@/assets/spain-clubs/talavera-logo.png";
-import sabadellCrest from "@/assets/spain-clubs/sabadell-crest.svg";
-import extremaduraCrest from "@/assets/spain-clubs/sport-extremadura-crest.webp";
-import marialvasCrest from "@/assets/spain-clubs/marialvas-crest.webp";
-import primePlayMark from "@/assets/primeplay-wordmark.jpg";
+/* Official Prime Play brand files: white crests and wordmark on transparent. */
+import talaveraCrest from "@/assets/primeplay/crest-talavera.webp";
+import sabadellCrest from "@/assets/primeplay/crest-sabadell.webp";
+import extremaduraCrest from "@/assets/primeplay/crest-sport-extremadura.webp";
+import marialvasCrest from "@/assets/primeplay/crest-marialvas.webp";
+import primePlayMark from "@/assets/primeplay/primeplay-wordmark-color.webp";
+import primePlayTen from "@/assets/primeplay/primeplay-10.webp";
+import primePlayDark from "@/assets/primeplay/primeplay-wordmark-dark.webp";
 import fuaLogo from "@/assets/logo-fua-dark.png";
 import talaveraTraining from "@/assets/spain-clubs/talavera.jpg";
 import primePlayPoster from "@/assets/spain-primeplay-poster.jpg";
@@ -81,7 +85,7 @@ const TrainingSlideshow = ({ language }: { language: string }) => {
     return () => window.clearInterval(id);
   }, []);
   return (
-    <div className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-ink lg:col-span-5">
+    <div className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-pp-black lg:col-span-5">
       {TRAINING_SLIDES.map((slide, i) => (
         <Image
           key={i}
@@ -124,7 +128,7 @@ const LifeVideo = ({ language }: { language: string }) => {
   const title = tr(language as "es", "Así se vive el programa desde dentro", "Life on the programme, from the inside");
   return (
     <figure>
-    <div className="relative aspect-video overflow-hidden rounded-[1.75rem] bg-ink">
+    <div className="relative aspect-video overflow-hidden rounded-[1.75rem] bg-pp-black">
       {playing ? (
         <iframe
           className="absolute inset-0 h-full w-full"
@@ -143,15 +147,15 @@ const LifeVideo = ({ language }: { language: string }) => {
             className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red-bright text-white shadow-[0_12px_40px_-8px_hsl(354_86%_50%/0.9)] transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
+          <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-pp-play to-pp-purple text-white shadow-[0_12px_40px_-8px_rgba(226,64,155,0.9)] transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24">
             <Play className="ml-1 h-8 w-8 fill-current" />
           </span>
         </button>
       )}
     </div>
     <figcaption className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-      <span className="font-druk text-2xl uppercase leading-none text-ink sm:text-4xl">{title}</span>
-      <span className="label-bebas text-sm text-ink/60">{tr(language as "es", "Vídeo · La experiencia de un jugador", "Video · A player's experience")}</span>
+      <span className="font-druk text-2xl uppercase leading-none text-pp-black sm:text-4xl">{title}</span>
+      <span className="label-bebas text-sm text-pp-black/60">{tr(language as "es", "Vídeo · La experiencia de un jugador", "Video · A player's experience")}</span>
     </figcaption>
     </figure>
   );
@@ -162,7 +166,7 @@ const ApplyButton = ({ label, className = "" }: { label: string; className?: str
     href={APPLY_URL}
     target="_blank"
     rel="noopener noreferrer"
-    className={`group inline-flex items-center gap-3 rounded-full bg-red-bright px-8 py-4 font-bebas text-xl tracking-[0.14em] text-white shadow-[0_12px_32px_-12px_hsl(354_86%_50%/0.8)] transition-colors hover:bg-primary-hover ${className}`}
+    className={`group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-pp-play to-pp-purple bg-[length:150%_100%] bg-left px-8 py-4 font-bebas text-xl tracking-[0.14em] text-white shadow-[0_12px_32px_-12px_rgba(226,64,155,0.8)] transition-[background-position] duration-500 hover:bg-right ${className}`}
   >
     {label}
     <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -170,7 +174,7 @@ const ApplyButton = ({ label, className = "" }: { label: string; className?: str
 );
 
 const Label = ({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) => (
-  <p className={`label-bebas mt-4 text-base ${dark ? "text-white/65" : "text-ink/60"}`}>{children}</p>
+  <p className={`label-bebas mt-4 text-base ${dark ? "text-white/65" : "text-pp-black/60"}`}>{children}</p>
 );
 
 const Spain = () => {
@@ -296,7 +300,7 @@ const Spain = () => {
       <Navbar />
       <main className="min-h-screen bg-background pt-16 md:pt-20">
         {/* HERO */}
-        <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-ink text-white">
+        <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-pp-black text-white">
           <video
             autoPlay
             muted
@@ -312,13 +316,13 @@ const Spain = () => {
             className="absolute inset-0 -z-10"
             style={{
               background:
-                "linear-gradient(0deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.7) 35%, rgba(10,10,10,0.25) 70%), linear-gradient(90deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0) 65%)",
+                "linear-gradient(0deg, rgba(8,4,20,0.97) 0%, rgba(8,4,20,0.7) 35%, rgba(8,4,20,0.25) 70%), linear-gradient(90deg, rgba(8,4,20,0.75) 0%, rgba(8,4,20,0) 65%)",
             }}
           />
           <div className="container-wide w-full px-4 pb-10 pt-24 sm:pb-14">
             <h1 className="max-w-5xl leading-[0.9] text-white text-[clamp(2.75rem,8.2vw,7rem)]">
               {t("Vive una temporada completa", "Live a full season")}
-              <span className="block pr-[0.08em] italic text-red-bright">{t("en el fútbol español", "in Spanish football")}</span>
+              <span className="block pr-[0.08em] italic text-pp-pink">{t("en el fútbol español", "in Spanish football")}</span>
             </h1>
             <p className="mt-5 max-w-md font-body text-base leading-relaxed text-white/80 sm:hidden">
               {t("Entrena, compite y vive una temporada en un club real de España o Portugal.", "Train, compete and live a full season at a real club in Spain or Portugal.")}
@@ -334,8 +338,7 @@ const Spain = () => {
             <div className="mt-12 flex items-center gap-5 border-t border-white/15 pt-6 sm:mt-16 sm:gap-7">
               <Image src={fuaLogo} alt="FutbolUAgency" sizes="56px" className="h-11 w-auto sm:h-14" />
               <span aria-hidden="true" className="font-bebas text-2xl text-white/50 sm:text-3xl">×</span>
-              {/* The wordmark sits on black; screen blending drops that black over the video. */}
-              <Image src={primePlayMark} alt="Prime Play" sizes="220px" className="h-auto w-36 mix-blend-screen sm:w-52" />
+              <Image src={primePlayMark} alt="Prime Play" sizes="220px" className="h-auto w-36 sm:w-52" />
               <span className="label-bebas hidden text-sm text-white/50 md:block">{t("Programa oficial en alianza", "Official partnership programme")}</span>
             </div>
           </div>
@@ -345,13 +348,13 @@ const Spain = () => {
         <section className="py-24 sm:py-32">
           <div className="container-wide grid gap-12 px-4 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <h2 className="leading-[0.92] text-ink text-[clamp(2.75rem,7.5vw,6rem)]">
+              <h2 className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7.5vw,6rem)]">
                 {t("Entrena como", "Train like")}
                 <span className="block">{t("un profesional.", "a professional.")}</span>
-                <span className="block pr-[0.08em] italic text-primary">{t("Compite como uno.", "Compete like one.")}</span>
+                <span className="block pr-[0.08em] italic text-pp-play">{t("Compite como uno.", "Compete like one.")}</span>
               </h2>
               <Label>{t("Mismo vestuario y misma liga que los profesionales", "The same dressing room and league as the professionals")}</Label>
-              <p className="mt-8 max-w-[60ch] font-body text-lg leading-relaxed text-ink/70">
+              <p className="mt-8 max-w-[60ch] font-body text-lg leading-relaxed text-pp-black/70">
                 {t(
                   "Incorpórate a la plantilla de un club español, entrena cada día con su cuerpo técnico y compite en partidos oficiales cada fin de semana, con ojeadores en la grada. No es un campus ni una prueba de una semana: es una temporada entera para demostrar de qué estás hecho y dar el salto.",
                   "Join the squad of a Spanish club, train every day with its coaching staff and play official matches every weekend, with scouts in the stands. This is not a camp or a one-week trial: it is a whole season to show what you are made of and take the next step.",
@@ -375,17 +378,28 @@ const Spain = () => {
         </section>
 
         {/* CLUBS */}
-        <section className="bg-ink py-24 text-white sm:py-32" aria-labelledby="spain-clubs-title">
+        <section className="relative isolate overflow-hidden bg-pp-black py-24 text-white sm:py-32" aria-labelledby="spain-clubs-title">
+          {/* Prime Play's halftone: stage-blue dots fading out, with a purple-pink glow. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 [mask-image:radial-gradient(80%_70%_at_20%_0%,#000,transparent_75%)]"
+            style={{ backgroundImage: "radial-gradient(#1b1f7a 1.6px, transparent 1.8px)", backgroundSize: "14px 14px" }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10"
+            style={{ background: "radial-gradient(50% 55% at 90% 100%, rgba(100,58,169,0.45), transparent 70%), radial-gradient(30% 35% at 100% 100%, rgba(226,64,155,0.35), transparent 70%)" }}
+          />
           <div className="container-wide px-4">
             <h2 id="spain-clubs-title" className="leading-[0.92] text-white text-[clamp(2.75rem,8vw,6rem)]">
               {t("Dónde vas a", "Where you will")}{" "}
-              <span className="pr-[0.08em] italic text-red-bright">{t("competir", "compete")}</span>
+              <span className="pr-[0.08em] italic text-pp-pink">{t("competir", "compete")}</span>
             </h2>
             <Label dark>{t("Clubes de destino y competición · España y Portugal", "Destination and competition clubs · Spain and Portugal")}</Label>
 
             <ul className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
               {clubs.map((c) => (
-                <li key={c.name} className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(70%_55%_at_50%_38%,rgba(255,255,255,0.09),transparent_70%)] px-4 pb-6 pt-10 text-center transition-colors duration-300 hover:border-red-bright/50 sm:px-6 sm:pb-8 sm:pt-14">
+                <li key={c.name} className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(70%_55%_at_50%_38%,rgba(100,58,169,0.28),rgba(8,4,20,0.6)_75%)] backdrop-blur-[2px] px-4 pb-6 pt-10 text-center transition-colors duration-300 hover:border-pp-pink/60 sm:px-6 sm:pb-8 sm:pt-14">
                   <div className="relative h-28 w-28 sm:h-40 sm:w-40 lg:h-44 lg:w-44">
                     <Image
                       src={c.crest}
@@ -413,15 +427,18 @@ const Spain = () => {
           <div className="container-wide px-4">
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <h2 id="primeplay-title" className="leading-[0.92] text-ink text-[clamp(2.75rem,7vw,5.5rem)]">
+                <h2 id="primeplay-title" className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7vw,5.5rem)]">
                   {t("En alianza con", "In partnership with")}
-                  <span className="block pr-[0.08em] italic text-primary">Prime Play</span>
+                  {/* The wordmark is the heading's last word; its alt text keeps "Prime Play" in the h2. */}
+                  <Image
+                    src={primePlayDark}
+                    alt="Prime Play"
+                    sizes="(min-width: 1024px) 32rem, 90vw"
+                    className="mt-4 block h-auto w-[min(100%,30rem)] sm:mt-6"
+                  />
                 </h2>
                 <Label>{t("Plataforma transatlántica de talento", "A transatlantic talent platform")}</Label>
-                <div className="mt-8 overflow-hidden rounded-2xl bg-black">
-                  <Image src={primePlayMark} alt="Prime Play" sizes="(min-width: 1024px) 30vw, 100vw" className="h-auto w-full" />
-                </div>
-                <p className="mt-8 max-w-[52ch] font-body text-base leading-relaxed text-ink/70 sm:text-lg">
+                <p className="mt-8 max-w-[52ch] font-body text-base leading-relaxed text-pp-black/70 sm:text-lg">
                   {t(
                     "Prime Play crea y gestiona ecosistemas de formación futbolística (academias, residencias y clubes propios) en España, Portugal y Francia, y conecta talento a los dos lados del Atlántico. Con su red, FUA pone a cada jugador dentro de un club real y lo acompaña durante toda la temporada.",
                     "Prime Play builds and runs football development ecosystems (academies, residences and its own clubs) in Spain, Portugal and France, and connects talent on both sides of the Atlantic. Through its network, FUA places every player inside a real club and stays with them all season.",
@@ -431,7 +448,7 @@ const Spain = () => {
                   href={PRIME_PLAY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 font-body text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  className="mt-6 inline-flex items-center gap-2 border-b border-pp-black/30 pb-0.5 font-body text-sm font-semibold text-pp-black transition-colors hover:border-pp-purple hover:text-pp-purple"
                 >
                   {t("Conoce Prime Play", "About Prime Play")} <ArrowUpRight className="h-4 w-4" />
                 </a>
@@ -442,7 +459,7 @@ const Spain = () => {
                   <li
                     key={p.title}
                     tabIndex={0}
-                    className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-ink text-white outline-none ring-red-bright/70 transition-shadow duration-300 focus-visible:ring-2 sm:aspect-[3/4]"
+                    className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-pp-black text-white outline-none ring-pp-pink/70 transition-shadow duration-300 focus-visible:ring-2 sm:aspect-[3/4]"
                   >
                     <Image
                       src={p.image}
@@ -452,9 +469,9 @@ const Spain = () => {
                       className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-focus-visible:scale-110"
                     />
                     <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/5 transition-colors duration-500 group-hover:from-black/95 group-hover:via-black/70" />
-                    <span aria-hidden="true" className="absolute left-6 top-5 font-bebas text-2xl tracking-[0.1em] text-white/60 transition-colors group-hover:text-red-bright">0{i + 1}</span>
+                    <span aria-hidden="true" className="absolute left-6 top-5 font-bebas text-2xl tracking-[0.1em] text-white/60 transition-colors group-hover:text-pp-pink">0{i + 1}</span>
                     <div className="p-6">
-                      <span aria-hidden="true" className="block h-1 w-8 rounded-full bg-red-bright transition-all duration-500 group-hover:w-16" />
+                      <span aria-hidden="true" className="block h-1 w-8 rounded-full bg-gradient-to-r from-pp-pink to-pp-purple transition-all duration-500 group-hover:w-16" />
                       <h3 className="mt-4 text-xl font-bold leading-tight text-white">{p.title}</h3>
                       <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-focus-visible:grid-rows-[1fr]">
                         <p className="overflow-hidden font-body text-[15px] leading-relaxed text-white/80">
@@ -470,14 +487,14 @@ const Spain = () => {
         </section>
 
         {/* BASE: TALAVERA */}
-        <section className="relative isolate overflow-hidden bg-ink text-white">
+        <section className="relative isolate overflow-hidden bg-pp-black text-white">
           <Image src={talaveraTraining} alt="" fill sizes="100vw" placeholder="blur" className="-z-20 object-cover" style={{ objectPosition: "50% 60%" }} />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(10,10,10,0.95)_0%,rgba(10,10,10,0.8)_45%,rgba(10,10,10,0.3)_100%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,4,20,0.95)_0%,rgba(8,4,20,0.8)_45%,rgba(8,4,20,0.3)_100%)]" />
           <div className="container-wide px-4 py-24 sm:py-32">
             <div className="max-w-2xl">
               <h2 className="leading-[0.92] text-white text-[clamp(2.75rem,7vw,5.5rem)]">
                 {t("La base:", "The base:")}
-                <span className="block pr-[0.08em] italic text-red-bright">{t("a una hora de Madrid", "an hour from Madrid")}</span>
+                <span className="block pr-[0.08em] italic text-pp-pink">{t("a una hora de Madrid", "an hour from Madrid")}</span>
               </h2>
               <Label dark>{t("CF Talavera de la Reina · Programa principal", "CF Talavera de la Reina · Main programme")}</Label>
               <div className="mt-8 space-y-4 font-body text-lg leading-relaxed text-white/80">
@@ -501,16 +518,16 @@ const Spain = () => {
         {/* METHOD */}
         <section className="py-24 sm:py-32" aria-labelledby="method-title">
           <div className="container-wide px-4">
-            <h2 id="method-title" className="leading-[0.92] text-ink text-[clamp(2.75rem,7vw,5.5rem)]">
-              {t("Cómo", "How we")} <span className="pr-[0.08em] italic text-primary">{t("entrenamos", "train")}</span>
+            <h2 id="method-title" className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7vw,5.5rem)]">
+              {t("Cómo", "How we")} <span className="pr-[0.08em] italic text-pp-play">{t("entrenamos", "train")}</span>
             </h2>
             <Label>{t("Metodología de cantera española", "Spanish academy methodology")}</Label>
             <div className="mt-14 grid gap-12 lg:grid-cols-12">
-              <ul className="divide-y divide-ink/10 border-y border-ink/10 lg:col-span-7">
+              <ul className="divide-y divide-pp-black/10 border-y border-pp-black/10 lg:col-span-7">
                 {method.map((m) => (
                   <li key={m.title} className="grid gap-2 py-7 sm:grid-cols-[14rem_1fr] sm:gap-8">
-                    <h3 className="text-xl font-bold text-ink">{m.title}</h3>
-                    <p className="font-body text-base leading-relaxed text-ink/65">{m.body}</p>
+                    <h3 className="text-xl font-bold text-pp-black">{m.title}</h3>
+                    <p className="font-body text-base leading-relaxed text-pp-black/65">{m.body}</p>
                   </li>
                 ))}
               </ul>
@@ -520,10 +537,10 @@ const Spain = () => {
         </section>
 
         {/* A DAY */}
-        <section className="bg-[#f3f1ec] py-24 sm:py-32" aria-labelledby="day-title">
+        <section className="bg-[#f4f2f8] py-24 sm:py-32" aria-labelledby="day-title">
           <div className="container-wide px-4">
-            <h2 id="day-title" className="leading-[0.92] text-ink text-[clamp(2.75rem,7vw,5.5rem)]">
-              {t("Un día", "A day")} <span className="pr-[0.08em] italic text-primary">{t("en el club", "at the club")}</span>
+            <h2 id="day-title" className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7vw,5.5rem)]">
+              {t("Un día", "A day")} <span className="pr-[0.08em] italic text-pp-play">{t("en el club", "at the club")}</span>
             </h2>
             <Label>{t("Así es la semana de un jugador del programa", "What a week looks like for a player on the programme")}</Label>
             <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -531,13 +548,13 @@ const Spain = () => {
                 { title: t("Día de entrenamiento", "Training day"), items: trainingDay, dark: false },
                 { title: t("Día de partido", "Match day"), items: matchDay, dark: true },
               ].map((d) => (
-                <div key={d.title} className={`rounded-[1.75rem] p-8 sm:p-10 ${d.dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
-                  <h3 className={`font-druk text-4xl uppercase leading-none ${d.dark ? "text-red-bright" : "text-ink"}`}>{d.title}</h3>
+                <div key={d.title} className={`rounded-[1.75rem] p-8 sm:p-10 ${d.dark ? "bg-pp-black text-white" : "bg-white text-pp-black"}`}>
+                  <h3 className={`font-druk text-4xl uppercase leading-none ${d.dark ? "text-pp-pink" : "text-pp-black"}`}>{d.title}</h3>
                   <ol className="mt-8 space-y-4">
                     {d.items.map(([time, label]) => (
                       <li key={time + label} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4">
-                        <span className={`font-bebas text-xl tracking-[0.08em] ${d.dark ? "text-white/50" : "text-primary"}`}>{time}</span>
-                        <span className={`font-body text-base ${d.dark ? "text-white/85" : "text-ink/80"}`}>{label}</span>
+                        <span className={`font-bebas text-xl tracking-[0.08em] ${d.dark ? "text-white/50" : "text-pp-purple"}`}>{time}</span>
+                        <span className={`font-body text-base ${d.dark ? "text-white/85" : "text-pp-black/80"}`}>{label}</span>
                       </li>
                     ))}
                   </ol>
@@ -553,44 +570,44 @@ const Spain = () => {
         {/* INCLUDED + FIT */}
         <section className="py-24 sm:py-32" aria-labelledby="included-title">
           <div className="container-wide px-4">
-            <h2 id="included-title" className="leading-[0.92] text-ink text-[clamp(2.75rem,7vw,5.5rem)]">
-              {t("Todo", "Everything")} <span className="pr-[0.08em] italic text-primary">{t("incluido", "included")}</span>
+            <h2 id="included-title" className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7vw,5.5rem)]">
+              {t("Todo", "Everything")} <span className="pr-[0.08em] italic text-pp-play">{t("incluido", "included")}</span>
             </h2>
             <Label>{t("Tú solo te preocupas de jugar", "All you have to do is play")}</Label>
             <ul className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {included.map(([title, body]) => (
                 <li key={title} className="flex gap-4">
-                  <Check aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                  <Check aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-pp-purple" />
                   <div>
-                    <h3 className="text-lg font-bold text-ink">{title}</h3>
-                    <p className="mt-1 font-body text-[15px] leading-relaxed text-ink/65">{body}</p>
+                    <h3 className="text-lg font-bold text-pp-black">{title}</h3>
+                    <p className="mt-1 font-body text-[15px] leading-relaxed text-pp-black/65">{body}</p>
                   </div>
                 </li>
               ))}
             </ul>
 
             <div className="mt-20 grid gap-6 md:grid-cols-2">
-              <div className="rounded-[1.75rem] bg-ink p-8 text-white sm:p-10">
+              <div className="rounded-[1.75rem] bg-pp-black p-8 text-white sm:p-10">
                 <h3 className="font-druk text-4xl uppercase leading-none text-white">
-                  {t("Es para ti", "It is for you")} <span className="italic text-red-bright">{t("si…", "if…")}</span>
+                  {t("Es para ti", "It is for you")} <span className="italic text-pp-pink">{t("si…", "if…")}</span>
                 </h3>
                 <ul className="mt-8 space-y-4">
                   {forYou.map((x) => (
                     <li key={x} className="flex gap-3 font-body text-base text-white/85">
-                      <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-red-bright" />
+                      <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-pp-pink" />
                       {x}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-[1.75rem] border border-ink/10 p-8 sm:p-10">
-                <h3 className="font-druk text-4xl uppercase leading-none text-ink">
-                  {t("No es para ti", "It is not for you")} <span className="italic text-ink/40">{t("si…", "if…")}</span>
+              <div className="rounded-[1.75rem] border border-pp-black/10 p-8 sm:p-10">
+                <h3 className="font-druk text-4xl uppercase leading-none text-pp-black">
+                  {t("No es para ti", "It is not for you")} <span className="italic text-pp-black/40">{t("si…", "if…")}</span>
                 </h3>
                 <ul className="mt-8 space-y-4">
                   {notForYou.map((x) => (
-                    <li key={x} className="flex gap-3 font-body text-base text-ink/70">
-                      <X aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-ink/35" />
+                    <li key={x} className="flex gap-3 font-body text-base text-pp-black/70">
+                      <X aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-pp-black/35" />
                       {x}
                     </li>
                   ))}
@@ -600,17 +617,47 @@ const Spain = () => {
           </div>
         </section>
 
+        {/* FAQ: the same questions the route emits as FAQPage schema. */}
+        <section className="bg-[#f4f2f8] py-24 sm:py-32" aria-labelledby="spain-faq-title">
+          <div className="container-wide grid gap-12 px-4 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 id="spain-faq-title" className="leading-[0.92] text-pp-black text-[clamp(2.75rem,7vw,5.5rem)]">
+                {t("Preguntas", "Frequently asked")} <span className="block pr-[0.08em] italic text-pp-play">{t("frecuentes", "questions")}</span>
+              </h2>
+              <Label>{t("Jugar al fútbol en España con FUA y Prime Play", "Playing football in Spain with FUA and Prime Play")}</Label>
+            </div>
+            <div className="divide-y divide-pp-black/10 border-y border-pp-black/10 lg:col-span-8">
+              {(pick(language, SPAIN_FAQ) as SpainFaq[]).map((f) => (
+                <details key={f.q} className="group py-6">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-bold text-pp-black [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-lg font-bold leading-snug text-pp-black">{f.q}</h3>
+                    <Plus aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-pp-purple transition-transform duration-300 group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-3 max-w-[65ch] font-body text-base leading-relaxed text-pp-black/70">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CLOSE */}
-        <section className="relative isolate overflow-hidden bg-ink py-24 text-white sm:py-32">
+        <section className="relative isolate overflow-hidden bg-pp-black py-24 text-white sm:py-32">
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10"
-            style={{ background: "radial-gradient(45% 70% at 85% 90%, hsl(354 86% 45% / 0.45), transparent 70%)" }}
+            style={{ background: "radial-gradient(55% 80% at 85% 95%, rgba(100,58,169,0.55), transparent 70%), radial-gradient(35% 55% at 100% 100%, rgba(255,102,196,0.4), transparent 70%), radial-gradient(60% 60% at 0% 0%, rgba(27,31,122,0.5), transparent 70%)" }}
+          />
+          <Image
+            src={primePlayTen}
+            alt=""
+            aria-hidden="true"
+            sizes="20rem"
+            className="pointer-events-none absolute -bottom-10 right-[4%] -z-10 hidden h-[26rem] w-auto opacity-[0.07] md:block"
           />
           <div className="container-wide px-4">
             <h2 className="max-w-4xl leading-[0.92] text-white text-[clamp(3rem,9vw,7rem)]">
               {t("Tu temporada", "Your season")}
-              <span className="block pr-[0.08em] italic text-red-bright">{t("empieza aquí", "starts here")}</span>
+              <span className="block pr-[0.08em] italic text-pp-pink">{t("empieza aquí", "starts here")}</span>
             </h2>
             <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-white/75">
               {t(

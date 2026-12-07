@@ -8,6 +8,9 @@ import imgCostesAsset from "@/assets/usa-academic.webp";
 import imgVidaAsset from "@/assets/campus-dorm.webp";
 import imgOffCampusAsset from "@/assets/campus-offcampus.webp";
 import imgDiningAsset from "@/assets/campus-dining.webp";
+import imgFemeninoAsset from "@/assets/usa-exp-facilities.jpg";
+import imgMexicoAsset from "@/assets/guide-mexico-ander.webp";
+import imgColombiaAsset from "@/assets/guide-colombia-usa.webp";
 
 /* Next resolves an image import to an object; the components want the URL. */
 const heroResources = heroResourcesAsset.src;
@@ -20,6 +23,9 @@ const imgCostes = imgCostesAsset.src;
 const imgVida = imgVidaAsset.src;
 const imgOffCampus = imgOffCampusAsset.src;
 const imgDining = imgDiningAsset.src;
+const imgFemenino = imgFemeninoAsset.src;
+const imgMexico = imgMexicoAsset.src;
+const imgColombia = imgColombiaAsset.src;
 
 /** Wide shot used behind the resources index header. */
 export const resourcesHeroImage = heroResources;
@@ -723,6 +729,368 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "becas-futbol-femenino",
+    image: imgFemenino,
+    number: "07",
+    title: { es: "Becas de fútbol femenino", en: "Women's soccer scholarships" },
+    seoTitle: {
+      es: "Becas de fútbol femenino en Estados Unidos: guía completa",
+      en: "Women's soccer scholarships in the USA: the complete guide",
+    },
+    summary: {
+      es: "Por qué el fútbol femenino universitario tiene más plazas y becas, cuántas reparte cada división y cómo llegar a una universidad de EE.UU. como jugadora.",
+      en: "Why women's college soccer has more places and scholarships, how many each division awards and how to reach a U.S. university as a player.",
+    },
+    sections: [
+      {
+        id: "por-que",
+        title: { es: "Por qué hay más oportunidades para jugadoras", en: "Why there are more opportunities for women" },
+        body: {
+          es: [
+            "En Estados Unidos el fútbol femenino universitario no es un anexo del masculino: es uno de los deportes más grandes del sistema. Entre las tres divisiones de la NCAA hay cerca de 1.000 equipos femeninos (unos 350 en División I, más de 250 en División II y más de 400 en División III), a los que se suman los de la NAIA y la NJCAA. Son bastantes más que los equipos masculinos.",
+            "La razón es el Title IX, la ley federal de 1972 que obliga a las universidades a ofrecer las mismas oportunidades deportivas a hombres y mujeres. Para equilibrar sus programas, muchas universidades apuestan por el fútbol femenino, con plantillas amplias y presupuesto para becas.",
+            "Para una jugadora de España, Italia o Latinoamérica la conclusión es sencilla: con un nivel competitivo sólido y un expediente cuidado, las opciones reales son muchas más de las que la mayoría de familias imagina.",
+          ],
+          en: [
+            "In the United States, women's college soccer is not an add-on to the men's game: it is one of the biggest sports in the system. Across the three NCAA divisions there are close to 1,000 women's teams (around 350 in Division I, more than 250 in Division II and more than 400 in Division III), plus those in the NAIA and the NJCAA. That is considerably more than on the men's side.",
+            "The reason is Title IX, the 1972 federal law that requires universities to offer men and women equal athletic opportunities. To balance their programs, many universities invest in women's soccer, with large rosters and a scholarship budget.",
+            "For a player from Spain, Italy or Latin America the takeaway is simple: with a solid competitive level and a well-kept academic record, there are far more real options than most families imagine.",
+          ],
+        },
+      },
+      {
+        id: "cuantas-becas",
+        title: { es: "Cuántas becas reparte cada división", en: "How many scholarships each division awards" },
+        body: {
+          es: [
+            "Cada organismo pone su propio límite y casi todas las becas son parciales: el entrenador reparte un presupuesto entre toda la plantilla. Por eso el porcentaje que consigues depende tanto de tu nivel como del momento en que llegas, antes o después de que ese presupuesto se haya repartido.",
+            "En la División I las reglas cambiaron en la temporada 2025-26. Las universidades que se acogieron al acuerdo House con la NCAA ya no tienen un número máximo de becas, sino un máximo de 28 jugadoras en plantilla, y pueden becar a cualquiera de ellas. Las que no se acogieron mantienen el límite anterior de 14 becas completas repartibles.",
+            "Las cifras de la tabla son los límites por equipo. Muchos programas, sobre todo en División II y NAIA, no financian todas las becas que permite la norma. Los límites se revisan cada temporada, así que los confirmamos con cada universidad antes de negociar.",
+          ],
+          en: [
+            "Each governing body sets its own limit and almost every scholarship is partial: the coach splits a budget across the whole roster. That is why the percentage you get depends as much on your level as on when you arrive, before or after that budget has been allocated.",
+            "In Division I the rules changed for the 2025-26 season. Universities that opted into the House settlement with the NCAA no longer have a maximum number of scholarships but a maximum roster of 28 players, and they can award a scholarship to any of them. Those that did not opt in keep the previous limit of 14 full scholarships that can be split.",
+            "The figures in the table are per-team limits. Many programs, especially in Division II and the NAIA, do not fund every scholarship the rules allow. The limits are reviewed every season, so we confirm them with each university before negotiating.",
+          ],
+        },
+        table: {
+          caption: { es: "Límites de becas en fútbol femenino por división", en: "Women's soccer scholarship limits by division" },
+          columns: { es: ["División", "Cómo funciona", "Límite"], en: ["Division", "How it works", "Limit"] },
+          rows: [
+            { es: ["NCAA División I (acuerdo House)", "Plantilla máxima; cualquier jugadora puede tener beca", "28 jugadoras"], en: ["NCAA Division I (House settlement)", "Roster cap; any player can receive aid", "28 players"] },
+            { es: ["NCAA División I (sin acuerdo)", "Becas completas que se pueden repartir", "14 becas"], en: ["NCAA Division I (not opted in)", "Full scholarships that can be split", "14 scholarships"] },
+            { es: ["NCAA División II", "Becas completas que se pueden repartir", "9,9 becas"], en: ["NCAA Division II", "Full scholarships that can be split", "9.9 scholarships"] },
+            { es: ["NCAA División III", "Sin beca deportiva; ayudas académicas", "—"], en: ["NCAA Division III", "No athletic aid; academic aid", "—"] },
+            { es: ["NAIA", "Becas completas que se pueden repartir", "12 becas"], en: ["NAIA", "Full scholarships that can be split", "12 scholarships"] },
+            { es: ["NJCAA", "Límite propio según su división", "Variable"], en: ["NJCAA", "Its own limit, by division", "Varies"] },
+          ],
+          total: {
+            es: ["En la práctica, casi todas las becas son parciales", "Deportiva + académica"],
+            en: ["In practice, almost every scholarship is partial", "Athletic + academic"],
+          },
+        },
+      },
+      {
+        id: "que-buscan",
+        title: { es: "Qué buscan los entrenadores en una jugadora internacional", en: "What coaches look for in an international player" },
+        body: {
+          es: [
+            "Lo mismo que en cualquier perfil: que compitas de forma regular contra rivales de tu nivel, en la categoría más alta a la que tengas acceso en tu país, y que puedan comprobarlo en vídeo, con highlights y partidos completos.",
+            "El expediente pesa todavía más que en masculino. Las plantillas femeninas suelen tener un nivel académico alto y muchas universidades completan la beca deportiva con becas por notas, así que un buen GPA puede subir bastante el porcentaje final.",
+            "El inglés se acredita igual que en cualquier proceso, con Duolingo English Test, TOEFL o IELTS según la universidad. No hace falta ser bilingüe para empezar, pero sí llegar con el examen resuelto a tiempo.",
+          ],
+          en: [
+            "The same as for any profile: that you compete regularly against opponents at your level, in the highest category available to you in your country, and that coaches can check it on video, with highlights and full matches.",
+            "Your academic record weighs even more than in the men's game. Women's rosters tend to be academically strong and many universities top up the athletic scholarship with merit aid, so a good GPA can raise your final percentage considerably.",
+            "English is proven the same way as in any process, with the Duolingo English Test, TOEFL or IELTS depending on the university. You do not need to be bilingual to start, but you do need the exam sorted in time.",
+          ],
+        },
+      },
+      {
+        id: "amateur",
+        title: { es: "Ojo si juegas en una liga profesional", en: "Careful if you play in a professional league" },
+        body: {
+          es: [
+            "Cada vez más jugadoras jóvenes compiten en ligas profesionales o semiprofesionales, como la Liga F en España, la Liga MX Femenil en México o la Liga Femenina en Colombia. Haber firmado un contrato, cobrado un salario o primas puede afectar a tu estatus de amateur, que la NCAA certifica antes de dejarte competir. La NAIA y la NJCAA tienen sus propias normas.",
+            "No significa que estés descartada, pero hay que revisarlo el primer día y no cuando ya hay una oferta. Estudiamos cada caso antes de presentarte a ninguna universidad.",
+          ],
+          en: [
+            "More and more young players compete in professional or semi-professional leagues, such as Liga F in Spain, Liga MX Femenil in Mexico or the Liga Femenina in Colombia. Having signed a contract or received a salary or bonuses can affect your amateur status, which the NCAA certifies before letting you compete. The NAIA and the NJCAA have their own rules.",
+            "It does not mean you are ruled out, but it has to be reviewed on day one, not once an offer is on the table. We study every case before presenting you to any university.",
+          ],
+        },
+      },
+      {
+        id: "proceso",
+        title: { es: "Cómo es el proceso con FUA", en: "How the process works with FUA" },
+        body: {
+          es: [
+            "Empieza con una evaluación gratuita de tu perfil, donde cruzamos tu nivel de juego con tu expediente para decirte a qué divisiones puedes aspirar de verdad. Después preparamos contigo el material que los entrenadores necesitan ver, te presentamos a las universidades que encajan contigo y negociamos la beca.",
+            "Cuando eliges universidad te acompañamos con la admisión, el I-20 y la visa de estudiante F-1 hasta que llegas al campus. La mayoría de jugadoras entran en agosto, para la temporada de otoño, y el proceso suele durar entre 9 y 18 meses, así que conviene empezar con tiempo.",
+          ],
+          en: [
+            "It starts with a free evaluation of your profile, where we cross your level of play with your academic record to tell you which divisions you can realistically aim for. Then we prepare with you the material coaches need to see, introduce you to the universities that fit you and negotiate the scholarship.",
+            "Once you choose a university we support you with admission, the I-20 and the F-1 student visa until you arrive on campus. Most players join in August, for the fall season, and the process usually takes 9 to 18 months, so it pays to start early.",
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "becas-deportivas-mexico",
+    image: imgMexico,
+    number: "08",
+    title: { es: "Becas deportivas para mexicanos", en: "Athletic scholarships for Mexican players" },
+    seoTitle: {
+      es: "Becas deportivas en Estados Unidos para mexicanos: guía de fútbol",
+      en: "U.S. soccer scholarships for Mexican players: the complete guide",
+    },
+    summary: {
+      es: "Qué necesita un futbolista mexicano para jugar en una universidad de EE.UU.: tus papeles de secundaria y prepa, el calendario, las fuerzas básicas y la visa F-1.",
+      en: "What a Mexican player needs to play at a U.S. university: secundaria and prepa records, the timeline, youth academies and the F-1 visa.",
+    },
+    sections: [
+      {
+        id: "por-que",
+        title: { es: "Por qué EE.UU. es la opción natural para un jugador mexicano", en: "Why the U.S. is the natural option for a Mexican player" },
+        body: {
+          es: [
+            "En México, combinar fútbol de alto nivel y una carrera universitaria es difícil: o apuestas por las fuerzas básicas de un club, o por la universidad. En Estados Unidos las dos cosas van juntas. El equipo de fútbol es parte de la universidad, entrenas y compites cada semana y terminas con un título reconocido en todo el mundo.",
+            "La distancia también juega a favor. Hay programas de fútbol universitario en todos los estados, incluidos los de la frontera, como Texas, Arizona, Nuevo México y California, a pocas horas de casa y con mucha comunidad mexicana. Volver en vacaciones es fácil y tu familia puede venir a verte jugar.",
+            "Todo esto vale igual para jugadoras. El fútbol femenino universitario tiene incluso más equipos y becas que el masculino; lo explicamos en la guía de becas de fútbol femenino.",
+          ],
+          en: [
+            "In Mexico, combining high-level soccer with a university degree is hard: you either commit to a club's youth academy or to university. In the United States the two go together. The soccer team is part of the university, you train and compete every week and you finish with a degree recognised worldwide.",
+            "Distance helps too. There are college soccer programs in every state, including the border states of Texas, Arizona, New Mexico and California, a few hours from home and with large Mexican communities. Going home for the holidays is easy and your family can come and watch you play.",
+            "All of this applies to women as well. Women's college soccer has even more teams and scholarships than the men's game; we explain it in the women's soccer scholarships guide.",
+          ],
+        },
+      },
+      {
+        id: "tus-papeles",
+        title: { es: "Tus notas de secundaria y prepa", en: "Your secundaria and prepa records" },
+        body: {
+          es: [
+            "Para la NCAA cuentan tus estudios desde el noveno año de escolaridad, que en México es 3º de secundaria, y toda la preparatoria o bachillerato. El Eligibility Center pide el certificado de educación secundaria, las calificaciones de cada semestre de prepa y el certificado de bachillerato cuando lo termines.",
+            "Tus calificaciones están en escala de 0 a 10. No hace falta que las conviertas tú: la NCAA y cada universidad las pasan al sistema americano (GPA) con sus propias tablas. Lo que sí importa es que sean constantes desde secundaria, porque un mal semestre al principio también cuenta.",
+            "Los documentos deben ser copias certificadas enviadas por la escuela o por una fuente autorizada, con tu nombre y tu número de la NCAA, y con una traducción certificada al inglés línea por línea. Primero te registras en el Eligibility Center y después se envían los documentos, nunca al revés. La NAIA tiene su propio centro de elegibilidad y sus propias reglas para México.",
+          ],
+          en: [
+            "For the NCAA, your schooling counts from the ninth year onward, which in Mexico is the third year of secundaria, plus all of preparatoria or bachillerato. The Eligibility Center asks for your secondary education certificate, your grades for every prepa semester and your bachillerato certificate once you finish.",
+            "Your grades are on a 0 to 10 scale. You do not need to convert them yourself: the NCAA and each university convert them to the U.S. system (GPA) with their own tables. What matters is that they are consistent from secundaria onward, because a poor early semester counts too.",
+            "Documents must be certified copies sent by the school or an approved source, with your name and NCAA ID number, and a certified line-by-line English translation. You register with the Eligibility Center first and send the documents afterwards, never the other way round. The NAIA has its own eligibility center and its own rules for Mexico.",
+          ],
+        },
+      },
+      {
+        id: "calendario",
+        title: { es: "Cuándo empezar", en: "When to start" },
+        body: {
+          es: [
+            "La temporada de fútbol universitario se juega en otoño y los equipos empiezan la pretemporada en agosto. El ciclo escolar mexicano termina en junio o julio, así que si quieres entrar el mismo año en que acabas la prepa, todo (admisión, beca, examen de inglés y visa) tiene que estar listo antes del verano.",
+            "Por eso lo ideal es empezar en 4º o 5º semestre de prepa, entre 12 y 18 meses antes de graduarte. Así hay tiempo para preparar el vídeo, hacer el Duolingo English Test o el TOEFL, hablar con entrenadores y comparar ofertas sin prisas. Si ya terminaste la prepa, también se puede: hay jugadores que entran con 19 o 20 años.",
+          ],
+          en: [
+            "The college soccer season is played in the fall and teams start preseason in August. The Mexican school year ends in June or July, so if you want to start the same year you finish prepa, everything (admission, scholarship, English test and visa) has to be ready before the summer.",
+            "That is why the ideal is to start in the fourth or fifth semester of prepa, 12 to 18 months before you graduate. That leaves time to prepare your video, take the Duolingo English Test or TOEFL, talk to coaches and compare offers without rushing. If you have already finished prepa, it is still possible: some players start at 19 or 20.",
+          ],
+        },
+      },
+      {
+        id: "fuerzas-basicas",
+        title: { es: "Si juegas en fuerzas básicas o en una liga profesional", en: "If you play in a youth academy or a professional league" },
+        body: {
+          es: [
+            "Jugar en las fuerzas básicas de un club de Liga MX, en la Liga de Expansión, la Liga Premier, la Tercera División o la Liga MX Femenil es una gran carta de presentación: los entrenadores saben que has competido a buen nivel.",
+            "Pero hay que revisar tu situación desde el principio. Si has firmado un contrato, has estado registrado como profesional o has cobrado un sueldo o primas, puede afectar a tu estatus de amateur, que la NCAA certifica antes de dejarte competir. La NAIA y la NJCAA tienen sus propias normas. Estudiamos cada caso antes de presentarte a ninguna universidad, para que no aparezca un problema cuando ya hay una oferta.",
+          ],
+          en: [
+            "Playing in a Liga MX club's youth academy, the Liga de Expansión, Liga Premier, Tercera División or Liga MX Femenil is a strong calling card: coaches know you have competed at a good level.",
+            "But your situation has to be reviewed from day one. If you have signed a contract, been registered as a professional or received a salary or bonuses, it can affect your amateur status, which the NCAA certifies before letting you compete. The NAIA and the NJCAA have their own rules. We study every case before presenting you to any university, so no problem appears once an offer is on the table.",
+          ],
+        },
+      },
+      {
+        id: "visa",
+        title: { es: "La visa F-1 desde México", en: "The F-1 visa from Mexico" },
+        body: {
+          es: [
+            "Con el I-20 que te envía la universidad pagas la tasa SEVIS y la de solicitud, y pides cita para la entrevista en la embajada de Estados Unidos en Ciudad de México o en uno de los consulados, como Guadalajara, Monterrey o Tijuana. Las tasas y los tiempos de espera cambian a menudo, así que los comprobamos en la web oficial justo antes de pedir la cita.",
+            "En la entrevista tendrás que demostrar que vas a estudiar, que puedes cubrir la parte que no paga la beca y que tienes vínculos con México. Te preparamos para ella; el paso a paso completo está en la guía de visado y documentación.",
+          ],
+          en: [
+            "With the I-20 the university sends you, you pay the SEVIS fee and the application fee and book an interview at the U.S. Embassy in Mexico City or at one of the consulates, such as Guadalajara, Monterrey or Tijuana. Fees and wait times change often, so we check them on the official website just before booking.",
+            "At the interview you need to show that you are going to study, that you can cover the part the scholarship does not and that you have ties to Mexico. We prepare you for it; the full step-by-step is in the visa and documentation guide.",
+          ],
+        },
+      },
+      {
+        id: "proceso",
+        title: { es: "Cómo es el proceso con FUA", en: "How the process works with FUA" },
+        body: {
+          es: [
+            "Empieza con una evaluación gratuita de tu perfil, donde cruzamos tu nivel de juego con tus calificaciones para decirte a qué divisiones puedes aspirar de verdad. Después preparamos contigo el material que los entrenadores necesitan ver, te presentamos a las universidades que encajan contigo y negociamos la beca.",
+            "Cuando eliges universidad te acompañamos con la admisión, el registro en el Eligibility Center, el I-20 y la visa F-1 hasta que llegas al campus. Para saber cuánto te quedaría por pagar según el porcentaje de beca, consulta la guía de costes y financiación.",
+          ],
+          en: [
+            "It starts with a free evaluation of your profile, where we cross your level of play with your grades to tell you which divisions you can realistically aim for. Then we prepare with you the material coaches need to see, introduce you to the universities that fit you and negotiate the scholarship.",
+            "Once you choose a university we support you with admission, Eligibility Center registration, the I-20 and the F-1 visa until you arrive on campus. To see what you would still pay at each scholarship percentage, read the costs and funding guide.",
+          ],
+        },
+      },
+    ],
+  },
+  {
+    slug: "becas-futbol-colombia",
+    image: imgColombia,
+    number: "09",
+    title: { es: "Becas de fútbol para colombianos", en: "Soccer scholarships for Colombian players" },
+    seoTitle: {
+      es: "Becas de fútbol en Estados Unidos para colombianos: guía completa",
+      en: "U.S. soccer scholarships for Colombian players: the complete guide",
+    },
+    summary: {
+      es: "Qué necesita un futbolista colombiano para jugar en una universidad de EE.UU.: tus notas de bachillerato, calendario A o B, las divisiones menores y la visa F-1 en Bogotá.",
+      en: "What a Colombian player needs to play at a U.S. university: your bachillerato grades, calendar A or B, youth academies and the F-1 visa in Bogotá.",
+    },
+    sections: [
+      {
+        id: "por-que",
+        title: { es: "Por qué tantos colombianos eligen EE.UU.", en: "Why so many Colombians choose the U.S." },
+        body: {
+          es: [
+            "En Colombia el camino al fútbol profesional es muy estrecho: miles de jugadores compiten por pocas plazas en las divisiones menores de los clubes, y quien no llega suele tener que elegir entre el fútbol y la universidad. En Estados Unidos no hay que elegir. El equipo es parte de la universidad: entrenas y compites cada semana mientras estudias una carrera con un título reconocido en todo el mundo.",
+            "Un jugador formado en Colombia llega con una base técnica y táctica que los entrenadores universitarios valoran, y una beca deportiva, sumada a las ayudas académicas, puede cubrir buena parte del coste de estudiar allí.",
+            "Todo esto vale igual para jugadoras. El fútbol femenino universitario tiene incluso más equipos y becas que el masculino; lo explicamos en la guía de becas de fútbol femenino.",
+          ],
+          en: [
+            "In Colombia the road to professional soccer is very narrow: thousands of players compete for a few places in club youth academies, and those who do not make it usually have to choose between soccer and university. In the United States you do not have to choose. The team is part of the university: you train and compete every week while studying for a degree recognised worldwide.",
+            "A player developed in Colombia arrives with a technical and tactical base that college coaches value, and an athletic scholarship, combined with academic aid, can cover a large part of the cost of studying there.",
+            "All of this applies to women as well. Women's college soccer has even more teams and scholarships than the men's game; we explain it in the women's soccer scholarships guide.",
+          ],
+        },
+      },
+      {
+        id: "tus-notas",
+        title: { es: "Tus notas de bachillerato", en: "Your bachillerato grades" },
+        body: {
+          es: [
+            "Para el fútbol universitario cuentan tus notas de los últimos años de bachillerato y el título de bachiller con su acta de grado. Cada colegio en Colombia define su propia escala de calificación, normalmente de 1 a 5 o de 1 a 10. No hace falta que la conviertas tú: la NCAA y cada universidad pasan tus notas al sistema americano (GPA) con sus propias tablas.",
+            "Lo que sí importa es la constancia. Un mal año en 9º o 10º también cuenta, así que conviene cuidar el expediente desde antes de empezar el proceso.",
+            "Los documentos deben ser copias certificadas enviadas por el colegio o por una fuente autorizada, con tu nombre y tu número de la NCAA, y con una traducción certificada al inglés línea por línea. Primero te registras en el Eligibility Center y después se envían los documentos. Los grados exactos que pide la NCAA para Colombia están en su guía oficial por país; la NAIA tiene su propio centro de elegibilidad y sus propias reglas.",
+          ],
+          en: [
+            "For college soccer, your grades from the last years of bachillerato count, along with your bachiller diploma and its graduation record (acta de grado). Each school in Colombia sets its own grading scale, usually 1 to 5 or 1 to 10. You do not need to convert it yourself: the NCAA and each university convert your grades to the U.S. system (GPA) with their own tables.",
+            "What matters is consistency. A poor year in grade 9 or 10 counts too, so it pays to look after your record before the process even starts.",
+            "Documents must be certified copies sent by the school or an approved source, with your name and NCAA ID number, and a certified line-by-line English translation. You register with the Eligibility Center first and send the documents afterwards. The exact grades the NCAA requires for Colombia are in its official country guide; the NAIA has its own eligibility center and its own rules.",
+          ],
+        },
+      },
+      {
+        id: "calendario",
+        title: { es: "Calendario A o B: cuándo empezar", en: "Calendar A or B: when to start" },
+        body: {
+          es: [
+            "La temporada de fútbol universitario se juega en otoño y los equipos empiezan la pretemporada en agosto. Cuándo puedes entrar depende de tu calendario escolar.",
+            "Si estudias en calendario B, que termina hacia junio, el encaje es directo: te gradúas y empiezas en agosto. Todo (admisión, beca, examen de inglés y visa) tiene que estar listo antes del verano, así que lo ideal es empezar el proceso en 10º.",
+            "Si estudias en calendario A, que termina hacia noviembre, tienes dos opciones: entrar en enero, en el semestre de primavera, y entrenar con el equipo antes de tu primera temporada en otoño, o esperar a agosto. En los dos casos conviene empezar entre 12 y 18 meses antes, para preparar el vídeo, hacer el Duolingo English Test o el TOEFL y comparar ofertas sin prisas.",
+          ],
+          en: [
+            "The college soccer season is played in the fall and teams start preseason in August. When you can start depends on your school calendar.",
+            "If your school runs on calendar B, which ends around June, the fit is direct: you graduate and start in August. Everything (admission, scholarship, English test and visa) has to be ready before the summer, so ideally you start the process in grade 10.",
+            "If your school runs on calendar A, which ends around November, you have two options: start in January, in the spring semester, and train with the team before your first fall season, or wait until August. Either way it pays to start 12 to 18 months ahead, to prepare your video, take the Duolingo English Test or TOEFL and compare offers without rushing.",
+          ],
+        },
+      },
+      {
+        id: "divisiones-menores",
+        title: { es: "Si juegas en divisiones menores o en una liga profesional", en: "If you play in a youth academy or a professional league" },
+        body: {
+          es: [
+            "Venir de las divisiones menores de un club de la Liga o el Torneo BetPlay, de torneos de Difútbol o de la Liga Femenina es una gran carta de presentación: los entrenadores saben que has competido a buen nivel.",
+            "Pero hay que revisar tu situación desde el principio. Si has firmado un contrato, has estado inscrito como profesional o has cobrado un sueldo o primas, puede afectar a tu estatus de amateur, que la NCAA certifica antes de dejarte competir. La NAIA y la NJCAA tienen sus propias normas. Estudiamos cada caso antes de presentarte a ninguna universidad, para que no aparezca un problema cuando ya hay una oferta.",
+          ],
+          en: [
+            "Coming from the youth academy of a Liga or Torneo BetPlay club, from Difútbol competitions or from the Liga Femenina is a strong calling card: coaches know you have competed at a good level.",
+            "But your situation has to be reviewed from day one. If you have signed a contract, been registered as a professional or received a salary or bonuses, it can affect your amateur status, which the NCAA certifies before letting you compete. The NAIA and the NJCAA have their own rules. We study every case before presenting you to any university, so no problem appears once an offer is on the table.",
+          ],
+        },
+      },
+      {
+        id: "visa",
+        title: { es: "La visa F-1 desde Colombia", en: "The F-1 visa from Colombia" },
+        body: {
+          es: [
+            "En Colombia las entrevistas de visa solo se hacen en la embajada de Estados Unidos en Bogotá, así que si vives en otra ciudad tendrás que viajar para la cita. Con el I-20 que te envía la universidad pagas la tasa SEVIS y la de solicitud y reservas la entrevista. Las tasas y los tiempos de espera cambian a menudo, así que los comprobamos en la web oficial justo antes de pedir la cita.",
+            "En la entrevista tendrás que demostrar que vas a estudiar, que puedes cubrir la parte que no paga la beca y que tienes vínculos con Colombia. Te preparamos para ella; el paso a paso completo está en la guía de visado y documentación.",
+          ],
+          en: [
+            "In Colombia visa interviews are only held at the U.S. Embassy in Bogotá, so if you live in another city you will need to travel for the appointment. With the I-20 the university sends you, you pay the SEVIS fee and the application fee and book the interview. Fees and wait times change often, so we check them on the official website just before booking.",
+            "At the interview you need to show that you are going to study, that you can cover the part the scholarship does not and that you have ties to Colombia. We prepare you for it; the full step-by-step is in the visa and documentation guide.",
+          ],
+        },
+      },
+      {
+        id: "proceso",
+        title: { es: "Cómo es el proceso con FUA", en: "How the process works with FUA" },
+        body: {
+          es: [
+            "Empieza con una evaluación gratuita de tu perfil, donde cruzamos tu nivel de juego con tus notas para decirte a qué divisiones puedes aspirar de verdad. Después preparamos contigo el material que los entrenadores necesitan ver, te presentamos a las universidades que encajan contigo y negociamos la beca.",
+            "Cuando eliges universidad te acompañamos con la admisión, el registro en el Eligibility Center, el I-20 y la visa F-1 hasta que llegas al campus. Para saber cuánto te quedaría por pagar según el porcentaje de beca, consulta la guía de costes y financiación.",
+          ],
+          en: [
+            "It starts with a free evaluation of your profile, where we cross your level of play with your grades to tell you which divisions you can realistically aim for. Then we prepare with you the material coaches need to see, introduce you to the universities that fit you and negotiate the scholarship.",
+            "Once you choose a university we support you with admission, Eligibility Center registration, the I-20 and the F-1 visa until you arrive on campus. To see what you would still pay at each scholarship percentage, read the costs and funding guide.",
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 export const findGuide = (slug?: string) => guides.find((g) => g.slug === slug);
+
+/**
+ * Search-result descriptions (~150 characters) for each guide, written around
+ * what people search for. The on-page summary stays short; Italian and German
+ * fall back to it.
+ */
+export const GUIDE_META_DESCRIPTION: Record<string, { es: string; en: string }> = {
+  "becas-y-elegibilidad": {
+    es: "Qué es una beca deportiva en EE.UU., qué cubre, qué divisiones existen (NCAA, NAIA, NJCAA) y qué requisitos de elegibilidad pueden dejarte fuera.",
+    en: "What a U.S. athletic scholarship is, what it covers, which divisions exist (NCAA, NAIA, NJCAA) and which eligibility rules can rule you out.",
+  },
+  "las-divisiones": {
+    es: "NCAA División I, II y III, NAIA y NJCAA explicadas: qué nivel de fútbol universitario es cada una, cómo reparten las becas y dónde encaja tu perfil.",
+    en: "NCAA Division I, II and III, NAIA and NJCAA explained: the level of college soccer in each, how they award scholarships and where your profile fits.",
+  },
+  "requisitos-y-perfil": {
+    es: "Requisitos para una beca de fútbol en EE.UU.: nivel deportivo, vídeo de highlights, notas, edad, nivel de inglés y cuándo empezar el proceso.",
+    en: "Requirements for a U.S. soccer scholarship: playing level, highlight video, grades, age, English level and when to start the process.",
+  },
+  "visado-y-documentacion": {
+    es: "Cómo conseguir la visa de estudiante F-1 para jugar al fútbol en EE.UU.: el I-20, la entrevista en el consulado, las fases y los documentos necesarios.",
+    en: "How to get the F-1 student visa to play college soccer in the U.S.: the I-20, the consulate interview, the steps and the documents you need.",
+  },
+  "costes-y-financiacion": {
+    es: "Cuánto cuesta estudiar en EE.UU. con beca de fútbol: precio de un año sin beca, qué queda por pagar según tu porcentaje y qué tasas hay que prever.",
+    en: "What studying in the U.S. on a soccer scholarship costs: a year without a scholarship, what is left at your percentage and which fees to plan for.",
+  },
+  "becas-futbol-femenino": {
+    es: "Becas de fútbol femenino en EE.UU.: por qué hay más plazas, cuántas becas da NCAA, NAIA y NJCAA y cómo conseguir la tuya como jugadora internacional.",
+    en: "Women’s soccer scholarships in the USA: why there are more places, how many the NCAA, NAIA and NJCAA award and how to earn yours as an international player.",
+  },
+  "becas-deportivas-mexico": {
+    es: "Becas deportivas en EE.UU. para mexicanos: qué notas de secundaria y prepa piden, cuándo empezar, fuerzas básicas y Liga MX, y la visa F-1 desde México.",
+    en: "U.S. soccer scholarships for Mexican players: which secundaria and prepa grades count, when to start, Liga MX academies and the F-1 visa from Mexico.",
+  },
+  "becas-futbol-colombia": {
+    es: "Becas de fútbol en EE.UU. para colombianos: qué notas de bachillerato piden, calendario A o B, divisiones menores y la visa F-1 en la embajada de Bogotá.",
+    en: "U.S. soccer scholarships for Colombian players: which bachillerato grades count, calendar A or B, youth academies and the F-1 visa at the Bogotá embassy.",
+  },
+  "vida-universitaria": {
+    es: "Cómo es la vida de un estudiante-deportista en una universidad de EE.UU.: entrenamientos, clases, carreras, alojamiento y qué pasa si te lesionas.",
+    en: "What life is like for a student-athlete at a U.S. university: training, classes, majors, housing and what happens if you get injured.",
+  },
+};

@@ -35,6 +35,14 @@ export default {
         /* Corporate red, brightened so it still reads on near-black. */
         "red-bright": "hsl(354 86% 50%)",
         ink: "#0a0a0a",
+        /* Prime Play palette (Colores Primeplay.pdf), used on the Spain programme page. */
+        pp: {
+          pink: "#ff66c4",
+          play: "#e2409b",
+          purple: "#643aa9",
+          blue: "#1b1f7a",
+          black: "#080414",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           hover: "hsl(var(--primary-hover))",

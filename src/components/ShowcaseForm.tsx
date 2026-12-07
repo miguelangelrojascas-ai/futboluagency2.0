@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import LocaleLink from "@/components/LocaleLink";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
+import FormSuccess from "@/components/FormSuccess";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COUNTRY_EN, countriesByLabel } from "@/data/leadOptions";
 import { DIAL_CODES, dialCodeFor } from "@/data/dialCodes";
@@ -345,7 +346,6 @@ const ShowcaseForm = ({ definition }: { definition: ShowcaseFormDefinition }) =>
       });
       if (response.ok) {
         setStatus("success");
-        document.getElementById("inscripcion")?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       const payload = await response.json().catch(() => null);
@@ -362,24 +362,27 @@ const ShowcaseForm = ({ definition }: { definition: ShowcaseFormDefinition }) =>
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-border bg-card p-8 sm:p-10">
-        <span className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="h-6 w-6" />
-        </span>
-        <h3 className="mb-3 font-display text-2xl font-bold text-foreground sm:text-3xl">
-          {tr(language, "Inscripción recibida", "Registration received")}
-        </h3>
-        <p className="mb-6 max-w-xl font-body text-base leading-relaxed text-muted-foreground">
-          {tr(language, "El showcase es solo por invitación y hay 60 plazas. Revisamos cada perfil uno a uno; si encajas, te escribimos por WhatsApp o correo con la invitación y cómo pagar la inscripción (45 €).", "The Showcase is by invitation only and there are 60 places. We review every profile one by one; if you are a fit, we will write on WhatsApp or by email with your invitation and how to pay the registration fee (€45).")}
-        </p>
-        <LocaleLink
-          to="/recursos"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-body font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-        >
-          {tr(language, "Mientras, lee las guías", "Meanwhile, read the guides")}
-          <ArrowRight className="h-4 w-4" />
-        </LocaleLink>
-      </div>
+      <FormSuccess
+        title={tr(language, "¡Inscripción enviada!", "Registration sent!")}
+        intro={tr(language, "La hemos recibido. No tienes que hacer nada más ahora mismo.", "We have received it. There is nothing else you need to do right now.")}
+        stepsLabel={tr(language, "Qué pasa ahora", "What happens next")}
+        steps={[
+          {
+            title: tr(language, "Revisamos tu perfil", "We review your profile"),
+            desc: tr(language, "El showcase es solo por invitación y hay 60 plazas: miramos cada perfil uno a uno.", "The Showcase is by invitation only and there are 60 places: we look at every profile one by one."),
+          },
+          {
+            title: tr(language, "Te enviamos la invitación", "We send your invitation"),
+            desc: tr(language, "Si encajas, te escribimos por WhatsApp o correo con la invitación y cómo pagar la inscripción (45 €).", "If you are a fit, we write on WhatsApp or by email with your invitation and how to pay the registration fee (€45)."),
+          },
+          {
+            title: tr(language, "Prepárate", "Get ready"),
+            desc: tr(language, "Mientras, lee las guías para saber qué buscan los entrenadores.", "Meanwhile, read the guides to learn what coaches look for."),
+          },
+        ]}
+        note={tr(language, "Revisa también la carpeta de spam o promociones de tu correo.", "Check your spam or promotions folder too.")}
+        cta={{ to: "/recursos", label: tr(language, "Ver las guías", "See the guides") }}
+      />
     );
   }
 

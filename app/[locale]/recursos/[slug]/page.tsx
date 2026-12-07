@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { alternatesFor, metaCopy, socialFor, withBrand } from "@/lib/pageMeta";
 import { LOCALES, href, isLocale, type Locale } from "@/lib/routes";
 import { articleSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { findGuide, guides } from "@/data/resources";
+import { GUIDE_META_DESCRIPTION, findGuide, guides } from "@/data/resources";
 import ResourceGuide from "@/views/ResourceGuide";
 import { pick, tr } from "@/lib/i18n";
 
@@ -25,7 +25,8 @@ export async function generateMetadata({
   if (!guide || !isLocale(resolved.locale)) return {};
   const { locale } = resolved;
   const title = withBrand(pick(locale, guide.seoTitle));
-  const description = pick(locale, guide.summary);
+  const own = GUIDE_META_DESCRIPTION[guide.slug];
+  const description = own && (locale === "es" || locale === "en") ? own[locale] : pick(locale, guide.summary);
 
   return {
     title,

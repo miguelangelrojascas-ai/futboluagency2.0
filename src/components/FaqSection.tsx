@@ -91,6 +91,12 @@ const GROUPS_ES: FaqGroup[] = [
       },
       {
         icon: Wallet,
+        q: "¿Hay becas de fútbol para chicas?",
+        a: "Sí, y muchas. Por el Title IX, la ley que obliga a las universidades a ofrecer las mismas oportunidades deportivas a hombres y mujeres, hay cerca de 1.000 equipos femeninos solo en la NCAA, más que masculinos. Trabajamos con jugadoras igual que con jugadores: evaluación gratuita, presentación a universidades, negociación de la beca y visado.",
+        link: { to: "/recursos/becas-futbol-femenino", label: "Guía de becas de fútbol femenino" },
+      },
+      {
+        icon: Wallet,
         q: "¿Qué tipos de beca existen?",
         a: "Principalmente dos, y muchas veces se combinan: la deportiva, que concede el propio programa de fútbol, y la académica, que depende de tu expediente. El porcentaje varía según la universidad, la división y tu nivel, y no siempre llega al 100%.",
       },
@@ -233,6 +239,12 @@ const GROUPS_EN: FaqGroup[] = [
         icon: Building2,
         q: "Which universities and divisions do we work with?",
         a: "NCAA Division I, II and III programs, NAIA and NJCAA. Working across the whole range is exactly what multiplies your real options. We look for the balance between your level of play, your academic goals and what your family expects.",
+      },
+      {
+        icon: Wallet,
+        q: "Are there soccer scholarships for women?",
+        a: "Yes, plenty. Because of Title IX, the law that requires universities to offer men and women equal athletic opportunities, there are close to 1,000 women's teams in the NCAA alone, more than men's. We work with female players exactly as with male players: free evaluation, introductions to universities, scholarship negotiation and visa.",
+        link: { to: "/recursos/becas-futbol-femenino", label: "Women's soccer scholarship guide" },
       },
       {
         icon: Wallet,
