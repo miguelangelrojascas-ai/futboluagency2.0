@@ -65,7 +65,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^22.16.5",
     "@types/react": "19",
     "@types/react-dom": "19",
@@ -77,8 +76,15 @@
     "globals": "^15.15.0",
     "postcss": "^8.5.6",
     "sharp": "^0.35.5",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^3.4.19",
     "typescript": "^5.8.3",
-    "typescript-eslint": "^8.38.0"
+    "typescript-eslint": "^8.75.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "js-yaml": "^4.3.3",
+    "flatted": "^3.6.1",
+    "glob": "^14.0.9",
+    "minimatch@>=7": "^11.0.12"
   }
 }
