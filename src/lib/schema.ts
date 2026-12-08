@@ -9,6 +9,9 @@ const SITE = "https://futboluagency.com";
  * Emitted from the layout so it lands in the served HTML of every page, which
  * matters for the engines that cite sources without running JavaScript.
  */
+/** FutbolUAgency on Google Maps (place id 0xf561eae995d5949a), by its stable cid link. */
+export const GOOGLE_BUSINESS_PROFILE = "https://www.google.com/maps?cid=17681671900995359898";
+
 export function organizationSchema(locale: Locale) {
 
   return {
@@ -69,6 +72,8 @@ export function organizationSchema(locale: Locale) {
           "https://www.instagram.com/futboluagency",
           "https://www.tiktok.com/@futboluagency",
           "https://youtube.com/@futboluagency",
+          // Google Business Profile: ties the site to the profile and its reviews.
+          GOOGLE_BUSINESS_PROFILE,
         ],
       },
       {

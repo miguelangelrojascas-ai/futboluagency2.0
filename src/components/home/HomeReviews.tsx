@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Star } from "lucide-react";
+import { GOOGLE_BUSINESS_PROFILE } from "@/lib/schema";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pick, type Copy } from "@/lib/i18n";
 
@@ -27,7 +28,7 @@ const REVIEWS: Review[] = [
 ];
 
 const ROWS = [REVIEWS.slice(0, 6), REVIEWS.slice(6)];
-const GOOGLE_URL = "https://www.google.com/maps/search/?api=1&query=FutbolUAgency";
+const GOOGLE_URL = GOOGLE_BUSINESS_PROFILE;
 
 const LABEL: Copy = { es: "Reseñas de Google", en: "Google reviews", it: "Recensioni Google", de: "Google-Bewertungen" };
 const HEAD: Copy<[string, string]> = {
