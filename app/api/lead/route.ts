@@ -86,6 +86,8 @@ export async function POST(request: Request): Promise<Response> {
     highlightVideo,
     budget,
     instagram: text(body.instagram, 120),
+    currentClub: text(body.currentClub, 200),
+    division: text(body.division, 200),
     major: text(body.major, 200),
     stats: text(body.stats),
     fullMatchVideo: httpUrl(body.fullMatchVideo),
