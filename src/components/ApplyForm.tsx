@@ -216,6 +216,32 @@ const ApplyForm = () => {
         </div>
 
         <div>
+          <label className={LABEL_CLASS} htmlFor="currentClub">
+            {tr(language, "Club actual", "Current club")}
+          </label>
+          <input
+            id="currentClub"
+            name="currentClub"
+            type="text"
+            placeholder={tr(language, "Nombre de tu equipo", "Your team's name")}
+            className={FIELD_CLASS}
+          />
+        </div>
+
+        <div>
+          <label className={LABEL_CLASS} htmlFor="division">
+            {tr(language, "División / categoría", "Division / level")}
+          </label>
+          <input
+            id="division"
+            name="division"
+            type="text"
+            placeholder={tr(language, "Tercera RFEF, Juvenil División de Honor…", "U19 national league, semi-pro…")}
+            className={FIELD_CLASS}
+          />
+        </div>
+
+        <div>
           <label className={LABEL_CLASS} htmlFor="stats">
             {tr(language, "Estadísticas recientes", "Recent stats")}
           </label>
